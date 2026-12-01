@@ -34,6 +34,66 @@ class SolrDefault extends \VuFind\RecordDriver\SolrDefault
     public const NA_MESSAGE = 'Não Informado pela instituição';
 
     /**
+     * Caracteres de controle C1 que, nos dados de origem, são na verdade
+     * caracteres do Windows-1252 gravados com a codificação errada.
+     *
+     * @var array
+     */
+    protected const WINDOWS_1252_IN_C1 = [
+        "\u{80}" => '€', "\u{81}" => '', "\u{82}" => '‚', "\u{83}" => 'ƒ',
+        "\u{84}" => '„', "\u{85}" => '…', "\u{86}" => '†', "\u{87}" => '‡',
+        "\u{88}" => 'ˆ', "\u{89}" => '‰', "\u{8A}" => 'Š', "\u{8B}" => '‹',
+        "\u{8C}" => 'Œ', "\u{8D}" => '', "\u{8E}" => 'Ž', "\u{8F}" => '',
+        "\u{90}" => '', "\u{91}" => '‘', "\u{92}" => '’', "\u{93}" => '“',
+        "\u{94}" => '”', "\u{95}" => '•', "\u{96}" => '–', "\u{97}" => '—',
+        "\u{98}" => '˜', "\u{99}" => '™', "\u{9A}" => 'š', "\u{9B}" => '›',
+        "\u{9C}" => 'œ', "\u{9D}" => '', "\u{9E}" => 'ž', "\u{9F}" => 'Ÿ',
+    ];
+
+    /**
+     * Guarda os dados do registro sem caracteres de controle C1.
+     *
+     * @param array $data Dados do Solr
+     *
+     * @return void
+     */
+    public function setRawData($data)
+    {
+        parent::setRawData($this->replaceC1Controls($data));
+    }
+
+    /**
+     * Guarda os trechos destacados da busca sem caracteres de controle C1.
+     *
+     * @param array $details Trechos destacados
+     *
+     * @return void
+     */
+    public function setHighlightDetails($details)
+    {
+        parent::setHighlightDetails($this->replaceC1Controls($details));
+    }
+
+    /**
+     * Troca os caracteres de controle C1 pelos caracteres do Windows-1252
+     * correspondentes, em valores simples ou em listas.
+     *
+     * @param mixed $value Valor
+     *
+     * @return mixed
+     */
+    protected function replaceC1Controls(mixed $value): mixed
+    {
+        if (is_array($value)) {
+            return array_map(fn ($item) => $this->replaceC1Controls($item), $value);
+        }
+        if (is_string($value) && preg_match('/[\x{80}-\x{9F}]/u', $value)) {
+            return strtr($value, static::WINDOWS_1252_IN_C1);
+        }
+        return $value;
+    }
+
+    /**
      * Classe com os campos exibidos na página do registro.
      *
      * @return ?string
