@@ -17,7 +17,8 @@
   }
 ?>
 <?php $this->headTitle($this->translate('Record Citations')); // BDTD: só o título da aba ?>
-<?php if ($this->layout()->getTemplate() === 'layout/lightbox'): ?>
+<?php $inLightbox = $this->layout()->getTemplate() === 'layout/lightbox'; ?>
+<?php if ($inLightbox): ?>
   <h2 class="visually-hidden"><?=$this->transEsc('Record Citations')?></h2>
 <?php else: ?>
   <h1 class="visually-hidden"><?=$this->transEsc('Record Citations')?></h1>
@@ -29,8 +30,9 @@
     <?php
       // BDTD: rótulo curto ("Referência de acordo com a norma APA"), como no legado
       $caption = $this->translate($format . ' Citation');
+      $formatTag = $inLightbox ? 'h3' : 'h2';
     ?>
-    <strong><?=$this->escapeHtml($caption)?></strong>
+    <<?=$formatTag?> class="cite-format"><?=$this->escapeHtml($caption)?></<?=$formatTag?>>
     <p class="text-left">
       <?=$citation?>
     </p>
