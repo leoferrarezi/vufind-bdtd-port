@@ -107,7 +107,7 @@
             <span class="visually-hidden">
               <?=$this->translate('Remove filter') ?> <?=$this->transEsc($field)?>:
             </span>
-            <span class="text">
+            <span class="text"<?=$value['field'] === 'dc.subject.eng.fl_str_mv' ? ' lang="en"' : ''?>>
               <?=$this->escapeHtml($value['displayText'])?>
             </span>
             <?=$this->icon('search-filter-remove') ?>

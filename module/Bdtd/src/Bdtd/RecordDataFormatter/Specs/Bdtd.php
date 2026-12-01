@@ -89,12 +89,22 @@ class Bdtd extends \VuFind\RecordDataFormatter\Specs\DefaultRecord
         );
         $spec->setTemplateLine('Series', 'getSeries', 'data-series.phtml');
         $spec->setTemplateLine('Portuguese Subjects', 'getPorSubjects', 'data-allSubjectHeadings.phtml');
-        $spec->setTemplateLine('English Subjects', 'getEngSubjects', 'data-allSubjectHeadings.phtml');
-        $spec->setTemplateLine('Spanish Subjects', 'getSpaSubjects', 'data-allSubjectHeadings.phtml');
+        $spec->setTemplateLine(
+            'English Subjects',
+            'getEngSubjects',
+            'data-allSubjectHeadings.phtml',
+            ['context' => ['lang' => 'en']]
+        );
+        $spec->setTemplateLine(
+            'Spanish Subjects',
+            'getSpaSubjects',
+            'data-allSubjectHeadings.phtml',
+            ['context' => ['lang' => 'es']]
+        );
         $spec->setTemplateLine('CNPq Subject', 'getCNPQSubjects', 'data-allSubjectHeadings.phtml');
         $spec->setLine('Abstract', 'getAbstractPor');
-        $spec->setLine('English Abstract', 'getAbstractEng');
-        $spec->setLine('Spanish Abstract', 'getAbstractSpa');
+        $spec->setLine('English Abstract', 'getAbstractEng', null, ['context' => ['lang' => 'en']]);
+        $spec->setLine('Spanish Abstract', 'getAbstractSpa', null, ['context' => ['lang' => 'es']]);
         $spec->setTemplateLine(
             'child_records',
             'getChildRecordCount',

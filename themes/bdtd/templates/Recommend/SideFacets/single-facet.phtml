@@ -33,7 +33,9 @@
   } else {
     $displayText .= '-';
   }
-  $displayText = '<span class="facet-value' . ($hasCheckbox ? ' icon-link__label' : '') . '">' . $displayText . '</span>';
+  $valueLang = ['dc.subject.eng.fl_str_mv' => 'en'][$this->group] ?? '';
+  $displayText = '<span class="facet-value' . ($hasCheckbox ? ' icon-link__label' : '') . '"'
+    . ($valueLang ? ' lang="' . $valueLang . '"' : '') . '>' . $displayText . '</span>';
 
   if ($hasCheckbox) {
     $displayText = $this->icon(

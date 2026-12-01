@@ -6,7 +6,7 @@
   <table <?php if (!empty($this->tableId)): ?>id="<?=$this->tableId ?>" <?php endif; ?>class="table table-striped">
     <caption class="visually-hidden"><?=$this->transEsc($this->caption ?? 'Bibliographic Details')?></caption>
     <?php foreach ($coreFields as $current): ?>
-      <tr><th scope="row"><?=$this->transEsc($current['label'])?>:</th><td><?=$current['value']?></td></tr>
+      <tr><th scope="row"><?=$this->transEsc($current['label'])?>:</th><td<?php if ($lang = $current['context']['lang'] ?? ''): ?> lang="<?=$this->escapeHtmlAttr($lang)?>"<?php endif; ?>><?=$current['value']?></td></tr>
     <?php endforeach; ?>
   </table>
 <?php endif; ?>
