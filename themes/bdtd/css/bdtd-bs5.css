@@ -763,3 +763,9 @@ a.js-facet-item {
 .author-property-profile {
   margin-left: 5px;
 }
+#btn-group-sort {
+  flex-wrap: wrap;
+}
+.facet .badge {
+  flex-shrink: 0;
+}
