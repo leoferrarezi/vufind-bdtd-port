@@ -570,6 +570,24 @@ button.btn-collapse {
 .indicators .indicators-data a:hover {
   color: var(--color-hiperlink-hover);
 }
+@media (max-width: 767.98px) {
+  .indicators .panel-body.flex-col-center {
+    overflow-x: auto;
+    align-items: safe center;
+  }
+  .indicators .flex-col-center .chart-wrapper {
+    justify-content: safe center;
+  }
+}
+@media (max-width: 575.98px) {
+  .indicators [data-form-filter] {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .indicators [data-form-filter] .search {
+    flex: 1 1 100%;
+  }
+}
 
 /*
  * Busca avançada: ícones FontAwesome dos contadores e atalhos com a largura dos do
@@ -603,6 +621,7 @@ button.btn-collapse {
   height: 20px;
   padding: 0 0 0 10px;
   display: block;
+  overflow: hidden;
 }
 #barra-brasil #menu-barra-temp {
   list-style: none;
@@ -615,6 +634,7 @@ button.btn-collapse {
   padding-right: 10px;
   margin-right: 10px;
   border-right: 1px solid #ededed;
+  line-height: 20px;
 }
 #barra-brasil #menu-barra-temp a {
   font-family: sans-serif;
