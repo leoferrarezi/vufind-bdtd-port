@@ -23,3 +23,7 @@ forms:
         type: textarea
         label: Message
         required: true
+      - name: name
+        type: text
+        label: feedback_name
+        autocomplete: name
