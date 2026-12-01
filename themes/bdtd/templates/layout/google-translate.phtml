@@ -1,7 +1,7 @@
 <?php /* BDTD: botão do Google Tradutor na lateral da página, como no legado (config.ini [BdtdTheme] google_translate) */ ?>
 <div class="translateBtn">
   <div>
-    <button type="button" class="toggle-me" data-tooltipbtn="<?=$this->transEscAttr('Translate page')?>" aria-label="<?=$this->transEscAttr('Translate page')?>" aria-expanded="false">
+    <button type="button" class="toggle-me" data-tooltipbtn="<?=$this->transEscAttr('Translate page')?>" aria-label="<?=$this->transEscAttr('Translate page')?>" aria-expanded="false" aria-controls="google_translate_element">
       <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 998.1 998.3" xml:space="preserve" aria-hidden="true">
         <path fill="#DBDBDB" d="M931.7 998.3c36.5 0 66.4-29.4 66.4-65.4V265.8c0-36-29.9-65.4-66.4-65.4H283.6l260.1 797.9h388z" />
         <path fill="#DCDCDC" d="M931.7 230.4c9.7 0 18.9 3.8 25.8 10.6 6.8 6.7 10.6 15.5 10.6 24.8v667.1c0 9.3-3.7 18.1-10.6 24.8-6.9 6.8-16.1 10.6-25.8 10.6H565.5L324.9 230.4h606.8m0-30H283.6l260.1 797.9h388c36.5 0 66.4-29.4 66.4-65.4V265.8c0-36-29.9-65.4-66.4-65.4z" />
@@ -22,15 +22,38 @@
       </svg>
     </button>
   </div>
-  <div id="google_translate_element"></div>
+  <div id="google_translate_element" inert></div>
 </div>
 <?=$this->assetManager()->outputInlineScriptString(<<<JS
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({pageLanguage: 'pt'}, 'google_translate_element');
     }
     document.querySelectorAll('.translateBtn .toggle-me').forEach(function (btn) {
+      var wrapper = btn.closest('.translateBtn');
+      var panel = document.getElementById('google_translate_element');
+      function setOpen(open) {
+        wrapper.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open);
+        panel.inert = !open;
+      }
       btn.addEventListener('click', function () {
-        btn.setAttribute('aria-expanded', btn.closest('.translateBtn').classList.toggle('active'));
+        setOpen(!wrapper.classList.contains('active'));
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') {
+          return;
+        }
+        if (wrapper.classList.contains('active') && wrapper.contains(document.activeElement)) {
+          setOpen(false);
+          btn.focus();
+        } else if (btn.matches(':hover, :focus')) {
+          btn.classList.add('tooltip-dismissed');
+        }
+      });
+      ['mouseleave', 'blur'].forEach(function (type) {
+        btn.addEventListener(type, function () {
+          btn.classList.remove('tooltip-dismissed');
+        });
       });
     });
     JS)?>

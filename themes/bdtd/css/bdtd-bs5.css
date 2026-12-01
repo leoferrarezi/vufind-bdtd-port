@@ -465,6 +465,12 @@ footer {
 .toggle-me::after {
   content: attr(data-tooltipbtn);
 }
+.toggle-me:focus-visible::after {
+  opacity: 1;
+}
+.toggle-me.tooltip-dismissed::after {
+  opacity: 0;
+}
 button.filters-toggle {
   padding: 0;
   border: 0;
