@@ -744,3 +744,7 @@ a.js-facet-item {
 .gridjs input.gridjs-input {
   border-color: #898989;
 }
+.subject-line a {
+  display: inline-block;
+  line-height: 24px;
+}
