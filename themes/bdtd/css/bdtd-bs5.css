@@ -756,3 +756,10 @@ a.js-facet-item {
   line-height: inherit;
   color: inherit;
 }
+.link a.fulltext:not(:only-of-type) {
+  display: inline-block;
+  line-height: 24px;
+}
+.author-property-profile {
+  margin-left: 5px;
+}
